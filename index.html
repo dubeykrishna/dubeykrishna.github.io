@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -35,6 +35,8 @@
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img{max-width:100%;height:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
@@ -138,6 +140,26 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
   .hero,.about{grid-template-columns:1fr;gap:2rem}
   .portrait{max-width:240px;order:-1;justify-self:start}
   section{padding:3rem 0}
+}
+@media (max-width:900px){
+  .wrap{padding:0 1.5rem}
+  .hero{gap:2rem;padding:2rem 0 3rem}
+  .about{gap:2rem}
+}
+@media (max-width:560px){
+  .wrap{padding:0 1rem}
+  nav{gap:.5rem}
+  nav ul{gap:.9rem}
+  nav ul a{font-size:.95rem}
+  .hero h1{font-size:clamp(2.3rem,12vw,3rem)}
+  .hero p{font-size:1.05rem}
+  .hero .row .btn{flex:1 1 auto;justify-content:center}
+  .job summary{padding:1rem 1.1rem}
+  .job ul{padding:0 1.1rem 1.2rem 2rem}
+  .cert{padding:1rem 1.1rem}
+  .cert .btn{width:100%;justify-content:center}
+  .contact .row{flex-direction:column}
+  .contact .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.wave{animation:none}html{scroll-behavior:auto}.btn,.job summary::after{transition:none}}
 </style>
@@ -297,8 +319,8 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
 <footer>© 2026 Krishna Kumar Dubey</footer>
 <script>
 (function(){
-  var root=document.documentElement, btn=document.getElementById('theme-toggle'), mq=window.matchMedia('(prefers-color-scheme: light)');
-  function current(){return root.getAttribute('data-theme')||(mq.matches?'dark':'light');}
+  var root=document.documentElement, btn=document.getElementById('theme-toggle');
+  function current(){return root.getAttribute('data-theme')==='dark'?'dark':'light';}
   function paint(){
     var dark=current()==='dark';
     btn.textContent=dark?'☀️':'🌙';
@@ -312,7 +334,6 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
     try{localStorage.setItem('theme',next);}catch(e){}
     paint();
   });
-  if(mq.addEventListener){mq.addEventListener('change',paint);}
   paint();
 })();
 </script>
