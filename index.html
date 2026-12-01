@@ -51,6 +51,15 @@ nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wra
 nav ul a{text-decoration:none;color:var(--muted);font-weight:500}
 nav ul a:hover{color:var(--ink)}
 
+/* theme toggle */
+nav ul{align-items:center}
+.theme-toggle{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.15rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.theme-toggle:hover{border-color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .proj .tag{color:var(--ink)}}
+:root[data-theme="dark"] .card{color:var(--ink)}
+:root[data-theme="dark"] .c4{color:#14213D}
+:root[data-theme="dark"] .proj .tag{color:var(--ink)}
+
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.35rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
@@ -142,6 +151,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
       <li><a href="#projects">Projects</a></li>
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">🌙</button></li>
     </ul>
   </nav>
 
@@ -162,7 +172,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
 <div class="strip">
   <div class="wrap">
     <span>I’ve worked with teams at</span>
-    <b>TCS</b><b>Capgemini</b><b>Accenture/Inspirage</b><b>Infosys</b>
+    <b>Capgemini</b><b>Accenture</b><b>Infosys</b><b>Inspirage</b>
   </div>
 </div>
 
@@ -285,5 +295,26 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
 </main>
 
 <footer>© 2026 Krishna Kumar Dubey</footer>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme-toggle'), mq=window.matchMedia('(prefers-color-scheme: light)');
+  function current(){return root.getAttribute('data-theme')||(mq.matches?'dark':'light');}
+  function paint(){
+    var dark=current()==='dark';
+    btn.textContent=dark?'☀️':'🌙';
+    btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+    btn.title=dark?'Switch to light mode':'Switch to dark mode';
+  }
+  try{var saved=localStorage.getItem('theme'); if(saved==='light'||saved==='dark'){root.setAttribute('data-theme',saved);}}catch(e){}
+  btn.addEventListener('click',function(){
+    var next=current()==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+    paint();
+  });
+  if(mq.addEventListener){mq.addEventListener('change',paint);}
+  paint();
+})();
+</script>
 </body>
 </html>
