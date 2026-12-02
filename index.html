@@ -18,26 +18,26 @@
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
   --bg:#F6F8FD; --surface:#FFFFFF; --ink:#14213D; --muted:#55607A; --line:#DDE3F0;
-  --blue:#2F5BFF; --blue-ink:#FFFFFF; --yellow:#FFD84D; --mint:#C4F0DC; --lilac:#E3DCFF; --peach:#FFDCCB;
+  --blue:#6D28D9; --blue-ink:#FFFFFF; --yellow:#FFD84D; --mint:#C4F0DC; --lilac:#E3DCFF; --peach:#FFDCCB;
   --display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0E1322; --surface:#171E33; --ink:#EEF1FA; --muted:#A3AECB; --line:#2A3453;
-    --blue:#7C9BFF; --blue-ink:#0E1322; --yellow:#FFD84D; --mint:#1F4A3B; --lilac:#35306B; --peach:#5A3426;
+    --blue:#B79CFF; --blue-ink:#0E1322; --yellow:#FFD84D; --mint:#1F4A3B; --lilac:#35306B; --peach:#5A3426;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E1322; --surface:#171E33; --ink:#EEF1FA; --muted:#A3AECB; --line:#2A3453;
-  --blue:#7C9BFF; --blue-ink:#0E1322; --yellow:#FFD84D; --mint:#1F4A3B; --lilac:#35306B; --peach:#5A3426;
+  --blue:#B79CFF; --blue-ink:#0E1322; --yellow:#FFD84D; --mint:#1F4A3B; --lilac:#35306B; --peach:#5A3426;
   color-scheme:dark;
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 img{max-width:100%;height:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:radial-gradient(900px 420px at 85% -60px,rgba(124,58,237,.16),transparent 70%),var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
@@ -47,14 +47,20 @@ h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;margin-bottom:.6rem}
 section{padding:4.5rem 0}
 
 /* nav */
-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;flex-wrap:wrap}
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{max-width:1040px;margin:0 auto;padding:.7rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--bg)}
 .logo{font:800 1.25rem var(--display);text-decoration:none}
-nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;align-items:center}
 nav ul a{text-decoration:none;color:var(--muted);font-weight:500}
 nav ul a:hover{color:var(--ink)}
 
+/* pills and AI */
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0 0 1.5rem}
+.pills li{padding:.35rem .9rem;border-radius:999px;background:var(--lilac);color:var(--ink);font-weight:700;font-size:.9rem}
+.ai-note{margin:1.5rem 0 0;color:var(--muted);max-width:60ch}
+
 /* theme toggle */
-nav ul{align-items:center}
 .theme-toggle{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.15rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 .theme-toggle:hover{border-color:var(--blue)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .proj .tag{color:var(--ink)}}
@@ -65,7 +71,7 @@ nav ul{align-items:center}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.35rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.btn.primary{background:linear-gradient(135deg,#6D28D9,#A855F7);border-color:transparent;color:#fff}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn svg{width:18px;height:18px;fill:currentColor}
 
@@ -74,7 +80,7 @@ nav ul{align-items:center}
 .hero h1{font-size:clamp(2.8rem,8vw,5.4rem);font-weight:800}
 .wave{display:inline-block;transform-origin:70% 70%;animation:wave 1.6s ease-in-out 1}
 @keyframes wave{0%,100%{transform:rotate(0)}15%,55%{transform:rotate(16deg)}35%,75%{transform:rotate(-10deg)}}
-.hero p{font-size:1.2rem;max-width:34ch;margin:1.25rem 0 1.75rem}
+.hero p{font-size:1.2rem;max-width:34ch;margin:1.25rem 0 1rem}
 .hero .row{display:flex;gap:.75rem;flex-wrap:wrap}
 .portrait{aspect-ratio:1;border-radius:42% 58% 55% 45%/50% 45% 55% 50%;background:var(--yellow);display:grid;place-items:center;font:800 clamp(4rem,12vw,7rem) var(--display);color:#14213D;position:relative;overflow:hidden;max-width:360px;justify-self:center;width:100%}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -128,12 +134,12 @@ h3.sub{font-size:1.15rem;margin-bottom:.75rem}
 .cert small{color:var(--muted);display:block;margin-top:.25rem;font-size:.92rem}
 
 /* contact */
-.contact{background:var(--blue);color:var(--blue-ink);border-radius:32px;padding:clamp(2rem,6vw,4rem);text-align:center}
+.contact{background:linear-gradient(135deg,#4C1D95 0%,#7C3AED 50%,#C026D3 100%);color:#fff;border-radius:32px;padding:clamp(2rem,6vw,4rem);text-align:center}
 .contact h2{margin-bottom:1rem}
 .contact p{margin:0 auto 1.75rem;max-width:44ch}
 .contact .row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
-.contact .btn{border-color:var(--blue-ink);color:var(--blue-ink)}
-.contact .btn.solid{background:var(--blue-ink);color:var(--blue)}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.solid{background:#fff;color:#4C1D95}
 footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center}
 
 @media (max-width:760px){
@@ -143,14 +149,17 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
 }
 @media (max-width:900px){
   .wrap{padding:0 1.5rem}
+  .navin{padding-left:1.5rem;padding-right:1.5rem}
   .hero{gap:2rem;padding:2rem 0 3rem}
   .about{gap:2rem}
 }
 @media (max-width:560px){
   .wrap{padding:0 1rem}
-  nav{gap:.5rem}
-  nav ul{gap:.9rem}
-  nav ul a{font-size:.95rem}
+  .navin{padding:.5rem 1rem;flex-wrap:wrap;gap:.25rem .5rem}
+  .theme-toggle{order:2;width:40px;height:40px}
+  .topnav ul{order:3;width:100%;gap:1.1rem;overflow-x:auto;white-space:nowrap}
+  nav ul a{font-size:.95rem;display:inline-block;padding:.2rem 0}
+  section{scroll-margin-top:0}
   .hero h1{font-size:clamp(2.3rem,12vw,3rem)}
   .hero p{font-size:1.05rem}
   .hero .row .btn{flex:1 1 auto;justify-content:center}
@@ -165,17 +174,20 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav aria-label="Main">
+<nav class="topnav" aria-label="Main">
+  <div class="navin">
     <a class="logo" href="#top">Krishna Dubey</a>
     <ul>
+      <li><a href="#ai">AI</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">🌙</button></li>
     </ul>
-  </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">🌙</button>
+  </div>
+</nav>
+<div class="wrap">
 
   <header class="hero" id="top">
     <div>
@@ -222,14 +234,24 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
     </div>
   </section>
 
+  <section id="ai">
+    <h2>What I’m exploring</h2>
+    <p class="lede">Logistics and trade compliance are full of repetitive, rule-heavy work, which makes them a natural place for AI. This is where my curiosity is heading.</p>
+    <div class="cards">
+      <div class="card c1"><h3>AI for logistics and trade</h3><p>Finding where AI can take the repetitive work out of shipment planning, classification and compliance checks.</p></div>
+      <div class="card c2"><h3>Generative AI</h3><p>Trying out LLMs and copilots for documentation, test scripts and report building, with people still in the loop.</p></div>
+      <div class="card c3"><h3>Oracle AI ecosystem</h3><p>Following Oracle Fusion AI Agent Studio and Oracle Cloud Infrastructure AI services, backed by my Oracle AI certifications.</p></div>
+    </div>
+  </section>
+
   <section id="experience">
     <h2>Where I’ve worked</h2>
     <p class="lede">Select a role to see what I did there.</p>
 
     <details class="job" open>
-      <summary><div><h3>Senior Consultant, TCS</h3><div class="meta">Tata Consultancy Services. 2026 to present</div></div></summary>
+      <summary><div><h3>Senior Consultant, TCS</h3><div class="meta">Tata Consultancy Services. May 2026 to present</div></div></summary>
       <ul>
-        <li>Lead enhancement projects for Oracle GTM, including new reports, and manage the quarterly Oracle upgrades.</li>
+        <li>Lead enhancement projects for Oracle GTM for a global enterprise technology hardware client, including new reports, and manage the quarterly Oracle upgrades.</li>
         <li>Create and maintain Tosca automation scripts for GTM and OTM, speeding up regression testing.</li>
         <li>Integrate GTM and OTM with other logistics systems and new platforms such as Salesforce.</li>
         <li>Guide and mentor junior team members in learning the products and in production support.</li>
@@ -237,7 +259,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
     </details>
 
     <details class="job">
-      <summary><div><h3>Senior Consultant, Capgemini</h3><div class="meta">Pune, India. April 2025 to 2026</div></div></summary>
+      <summary><div><h3>Senior Consultant, Capgemini</h3><div class="meta">Pune, India. April 2025 to May 2026</div></div></summary>
       <ul>
         <li>Implementing OTM for a 4PL logistics client on Cloud 25C, covering Order Management, Shipment Management, Contract and Rates, Operational Planning and Financials.</li>
         <li>Set up master data, commitment allocation, carrier and location capacity, itineraries, rates and voyage schedules.</li>
@@ -278,12 +300,13 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
 
   <section id="projects">
     <h2>Projects I’m proud of</h2>
-    <p class="lede">Client work I took from planning to production.</p>
+    <p class="lede">Client work I took from planning to production. Client names are kept confidential.</p>
     <div class="projects">
+      <div class="proj"><span class="tag">GTM</span><h3>Enterprise Technology Hardware Company</h3><p>Ongoing GTM enhancements,Tosca test automation for GTM and OTM, quarterly upgrades, and integration with other systems.</p></div>
       <div class="proj"><span class="tag">OTM</span><h3>4PL Logistics Company</h3><p>OTM solution from planning phase through implementation to production.</p></div>
-      <div class="proj"><span class="tag">GTM</span><h3>Milwaukee Electric Tool</h3><p>GTM solution from planning phase through implementation to production.</p></div>
-      <div class="proj"><span class="tag">OTM</span><h3>Cisco</h3><p>Used OTM for order creation, configuration and planning.</p></div>
-      <div class="proj"><span class="tag">SOA</span><h3>LKQ</h3><p>Built many complex SOAP and REST APIs with BPEL, Mediator and multiple adapters in SOA.</p></div>
+      <div class="proj"><span class="tag">GTM</span><h3>Power Tools Manufacturer</h3><p>GTM solution from planning phase through implementation to production.</p></div>
+      <div class="proj"><span class="tag">OTM</span><h3>Networking Technology Company</h3><p>Used OTM for order creation, configuration and planning.</p></div>
+      <div class="proj"><span class="tag">SOA</span><h3>Automotive Parts Provider</h3><p>Built many complex SOAP and REST APIs with BPEL, Mediator and multiple adapters in SOA.</p></div>
     </div>
   </section>
 
@@ -292,18 +315,20 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
     <h3 class="sub">Technologies</h3>
     <ul class="chips"><li>Oracle OTM</li><li>Oracle GTM</li><li>SOA</li><li>OSB</li><li>OIC</li><li>BI Publisher</li><li>Tosca</li><li>BPEL</li><li>REST and SOAP</li><li>XML, XSLT, JSON</li></ul>
     <h3 class="sub">Languages</h3>
-    <ul class="chips"><li>Python</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
+    <ul class="chips"><li>Python</li><li>SQL</li><li>HTML</li><li>CSS</li><li>VBA</li></ul>
     <h3 class="sub">Tools</h3>
-    <ul class="chips"><li>Salesforce</li><li>Centiro</li><li>Evolv</li><li>Postman</li><li>SOAP UI</li><li>JIRA</li><li>Bitbucket</li></ul>
+    <ul class="chips"><li>ERP</li><li>Centiro</li><li>Evolv</li><li>Postman</li><li>SOAP UI</li><li>JIRA</li><li>Bitbucket</li></ul>
   </section>
 
   <section id="certifications">
     <h2>Certifications</h2>
     <p class="lede">Verify each one with the credential link.</p>
     <div class="certs">
-      <div class="cert"><div><h3>Oracle Fusion Transportation and Global Trade Management Cloud 2024 Certified Implementation Professional</h3><small>Oracle</small></div><a class="btn ghost" href="https://www.credly.com/badges/YOUR-CREDENTIAL-1" target="_blank" rel="noopener">View credential</a></div>
-      <div class="cert"><div><h3>Oracle Cloud Infrastructure 2023 AI Certified Foundations Associate</h3><small>Oracle</small></div><a class="btn ghost" href="https://www.credly.com/badges/YOUR-CREDENTIAL-2" target="_blank" rel="noopener">View credential</a></div>
-      <div class="cert"><div><h3>Oracle Fusion AI Agent Studio Foundations Associate, Release 1</h3><small>Oracle</small></div><a class="btn ghost" href="https://www.credly.com/badges/YOUR-CREDENTIAL-3" target="_blank" rel="noopener">View credential</a></div>
+      <div class="cert"><div><h3>Oracle Fusion Transportation and Global Trade Management Cloud 2026 Certified Implementation Professional</h3><small>Oracle</small></div><a class="btn ghost" href="https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=EAE25931637F903756ADDC3F18B06B08A0F523A5A8BC73222ADC1731A642BF87" target="_blank" rel="noopener">View credential</a></div>
+      <div class="cert"><div><h3>Oracle Cloud Infrastructure 2023 AI Certified Foundations Associate</h3><small>Oracle</small></div><a class="btn ghost" href="https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=18291A745D01BE646A91BECAFB4CAE58AF5A5E648E01CAB1153B79E6E1EE46B4" target="_blank" rel="noopener">View credential</a></div>
+      <div class="cert"><div><h3>Oracle Fusion AI Agent Studio Foundations Associate, Release 1</h3><small>Oracle</small></div><a class="btn ghost" href="https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=8C1FDFD54D4F018CC692CC157EC018A5E284C7B07376A9EECFEBE48A63E0A279" target="_blank" rel="noopener">View credential</a></div>
+      <div class="cert"><div><h3>Tricentis Tosca Fundamentals − Automating web application testing (AS1)</h3><small>Oracle</small></div><a class="btn ghost" href="https://academy.tricentis.com/share/v1/gamification/assigned_badge/6b0b7c00-ff5e-4234-9d87-84af5bd677fd/shared?lang=en&t=1796219777876" target="_blank" rel="noopener">View credential</a></div>
+      <div class="cert"><div><h3>Tricentis Tosca Fundamentals − Optimizing test automation with centralized test data (AS2)</h3><small>Oracle</small></div><a class="btn ghost" href="https://academy.tricentis.com/share/v1/gamification/assigned_badge/2e438091-3b4e-4f65-aa15-6a06c8063828/shared?lang=en&t=1796219676533" target="_blank" rel="noopener">View credential</a></div>
     </div>
   </section>
 
