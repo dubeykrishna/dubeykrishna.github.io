@@ -85,6 +85,7 @@ nav ul a:hover{color:var(--ink)}
 .portrait{aspect-ratio:1;border-radius:42% 58% 55% 45%/50% 45% 55% 50%;background:var(--yellow);display:grid;place-items:center;font:800 clamp(4rem,12vw,7rem) var(--display);color:#14213D;position:relative;overflow:hidden;max-width:360px;justify-self:center;width:100%}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
+
 /* worked-with strip */
 .strip{border-block:1px solid var(--line);padding:1.5rem 0}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center}
@@ -102,6 +103,18 @@ nav ul a:hover{color:var(--ink)}
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
 .about p{margin:0 0 1rem}
+.about h1{font-size:clamp(8rem,8vw,5.4rem);font-weight:800}
+.lappy {
+  display: inline-block;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+}
+
+
 
 /* experience */
 .job{background:var(--surface);border:1px solid var(--line);border-radius:20px;margin-bottom:.9rem}
@@ -177,6 +190,61 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
   .contact .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.wave{animation:none}html{scroll-behavior:auto}.btn,.job summary::after{transition:none}}
+
+.ai-bot {
+  display: inline-block;
+  transform-origin: bottom center;
+  animation: headTilt 2.5s ease-in-out infinite;
+}
+
+@keyframes headTilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+
+.handshake {
+  display: inline-block;
+  transform-origin: center center;
+  animation: firmShake 2.2s ease-in-out infinite;
+}
+
+@keyframes firmShake {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  10% { transform: translateY(-4px) rotate(-6deg); }
+  20% { transform: translateY(4px) rotate(6deg); }
+  30% { transform: translateY(-3px) rotate(-4deg); }
+  40% { transform: translateY(3px) rotate(4deg); }
+}
+
+.briefcase {
+  display: inline-block;
+  transform-origin: 50% 15%;
+  animation: briefcaseSwing 2.4s ease-in-out infinite;
+}
+
+@keyframes briefcaseSwing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+}
+
+.cert-badge {
+  display: inline-block;
+  animation: badgeGleam 2.6s ease-in-out infinite;
+}
+
+@keyframes badgeGleam {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1) drop-shadow(0 0 0 rgba(255, 215, 0, 0));
+  }
+  50% {
+    transform: translateY(-4px) scale(1.08);
+    filter: brightness(1.2) drop-shadow(0 4px 8px rgba(255, 215, 0, 0.6));
+  }
+}
+
 </style>
 </head>
 <body>
@@ -220,7 +288,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
 
 <main class="wrap">
   <section id="help">
-    <h2>How can I help you?</h2>
+    <h2>How can I help you? <span class="handshake" aria-hidden="true">     🤝</span></h2>
     <p class="lede">Eight years in IT, more than five of them spent in logistics and trade compliance. Here’s where I’m most useful.</p>
     <div class="cards">
       <div class="card c1"><h3>Plan and run shipments</h3><p>Set up Oracle OTM for orders, shipments, rates, carrier capacity, itineraries and operational planning.</p></div>
@@ -233,6 +301,8 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
   <section class="about" id="about">
     <div>
       <h2>Hey, I’m Krishna</h2>
+	  </br></br></br>
+	  <h1><span class="lappy" aria-hidden="true">     💻</span></h1>
     </div>
     <div>
       <p>I started in 2017 as a systems engineer building integrations for one of the largest automotive parts suppliers. Since 2020 I’ve focused on Oracle Transportation Management and Global Trade Management.</p>
@@ -242,7 +312,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
   </section>
 
   <section id="ai">
-    <h2>What I’m exploring</h2>
+    <h2>What I’m exploring  <span class="ai-bot" aria-hidden="true">     🤖</span></h2>
     <p class="lede">Logistics and trade compliance are full of repetitive, rule-heavy work, which makes them a natural place for AI. This is where my curiosity is heading.</p>
     <div class="cards">
       <div class="card c1"><h3>AI for logistics and trade</h3><p>Finding where AI can take the repetitive work out of shipment planning, classification and compliance checks.</p></div>
@@ -252,7 +322,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
   </section>
 
   <section id="experience">
-    <h2>Where I’ve worked</h2>
+    <h2>Where I’ve worked <span class="briefcase" aria-hidden="true">     💼</span></h2>
     <p class="lede">Select a role to see what I did there.</p>
 
     <details class="job" open>
@@ -328,7 +398,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center
   </section>
 
   <section id="certifications">
-    <h2>Certifications</h2>
+    <h2>Certifications <span class="cert-badge" aria-hidden="true">     📜</span></h2>
     <p class="lede">Verify each one with the credential link.</p>
     <div class="certs">
       <div class="cert"><div><h3>Oracle Fusion Transportation and Global Trade Management Cloud 2026 Certified Implementation Professional</h3><small>Oracle</small></div><a class="btn ghost" href="https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=EAE25931637F903756ADDC3F18B06B08A0F523A5A8BC73222ADC1731A642BF87" target="_blank" rel="noopener">View credential</a></div>
